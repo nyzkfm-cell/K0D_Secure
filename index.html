@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+  <title>K0D VAULT | SECURE OS</title>
+  <style>
+    :root {
+      --bg: #05070a;
+      --surface: #0a0e17;
+      --card: #101622;
+      --border: #1f2a3e;
+      --crimson: #ff2a4b;
+      --crimson-soft: rgba(255, 42, 75, 0.12);
+      --green: #18d98a;
+      --text: #eef3f8;
+      --muted: #8b99af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #160b13 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 7, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--crimson);
+      letter-spacing: 1px;
+    }
+    .badge-max {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson);
+      color: var(--crimson);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    nav button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: all 0.25s ease;
+    }
+    nav button:hover { color: var(--text); border-color: #334466; }
+    nav button.active {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--text);
+      font-weight: 600;
+    }
+    main { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .card-title { font-size: 0.875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric { font-size: 2rem; font-weight: 800; color: var(--text); }
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1rem;
+      background: var(--surface);
+      border-radius: 10px;
+    }
+    .avatar-shield {
+      width: 72px;
+      height: 72px;
+      border: 2px solid var(--crimson);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080b11;
+      font-weight: 900;
+      color: var(--crimson);
+      font-size: 1.25rem;
+      box-shadow: 0 0 16px rgba(255, 42, 75, 0.25);
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(24, 217, 138, 0.1);
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.875rem;
+      color: #a0aec0;
+    }
+    .chat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+    input[type="text"] {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    button[type="submit"] {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .msg-list {
+      margin-top: 1rem;
+      list-style: none;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .msg-list li {
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    #error-msg {
+      color: #ff4d4f;
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span>K0D VAULT</span>
+      <span class="badge-max">MAX RANK</span>
+    </div>
+    <nav>
+      <button class="active" onclick="switchPage('overview', this)">النظرة العامة</button>
+      <button onclick="switchPage('profile', this)">البروفايل</button>
+      <button onclick="switchPage('defense', this)">الدفاعات</button>
+      <button onclick="switchPage('terminal', this)">الطرفية</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- النظرة العامة -->
+    <section id="overview" class="page active">
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">حالة التخزين</span>
+            <span class="badge-max">ENCRYPTED</span>
+          </div>
+          <div class="metric">4.8 / 10 TB</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">التهديدات المصدة</span>
+            <span class="badge-max">ACTIVE</span>
+          </div>
+          <div class="metric">12,456</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">بروتوكول الأمان</span>
+            <div class="status-pill"><span class="status-dot"></span> SECURE</div>
+          </div>
+          <div class="metric" style="color: var(--crimson);">AES-256</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- البروفايل -->
+    <section id="profile" class="page">
+      <div class="card">
+        <div class="profile-card">
+          <div class="avatar-shield">K0D</div>
+          <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">@K0D</h2>
+            <p style="color: var(--muted); font-size: 0.875rem;">هوية المالك المعتمدة والمشفرة بالكامل.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الدفاعات -->
+    <section id="defense" class="page">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">سياسة الحماية النشطة (CSP & Zero-Upload)</h2>
+        </div>
+        <p style="margin-bottom: 1rem; font-size: 0.875rem; color: var(--muted);">
+          الموقع محمي تلقائياً عبر حظر استقدام أي مصادر خارجية غير موثوقة، ولا يتضمن أي نماذج إدخال للصور أو الملفات.
+        </p>
+        <div class="code-box">
+          Content-Security-Policy: default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline';
+        </div>
+      </div>
+    </section>
+
+    <!-- الطرفية التفاعلية -->
+    <section id="terminal" class="page">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 1rem;">مدخل النصوص المفلتر (Anti-Spam & Contact Filter)</h2>
+        <p style="margin-bottom: 1rem; font-size: 0.875rem; color: var(--muted);">
+          يُحظر كتابة أرقام الهواتف أو الترويج لحسابات التواصل الاجتماعي (سناب، إنستغرام، واتساب).
+        </p>
+        <form id="msgForm" onsubmit="handleSend(event)">
+          <div class="input-group">
+            <input type="text" id="msgInput" placeholder="اكتب نصاً تقنياً فقط..." required maxlength="200" />
+            <button type="submit">إرسال</button>
+          </div>
+          <div id="error-msg">تم رفض المحتوى: محاولة إدراج بيانات اتصال أو ترويج ممنوعة.</div>
+        </form>
+        <ul id="msgList" class="msg-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function isSafeText(text) {
+      const forbiddenPattern = /((snap|inst|whatsapp|سناب|انست|واتس|تيك|tok|call|اتصل|جوال|رقم|osn)[^.\s]*)|(\b(05\d{8}|00966\d{9}|\+9665\d{8}|1\d{9,10})\b)/gi;
+      return !forbiddenPattern.test(text);
+    }
+
+    function handleSend(event) {
+      event.preventDefault();
+      const input = document.getElementById('msgInput');
+      const errorDiv = document.getElementById('error-msg');
+      const msgList = document.getElementById('msgList');
+      const text = input.value;
+
+      if (isSafeText(text)) {
+        errorDiv.style.display = 'none';
+        const li = document.createElement('li');
+        li.textContent = '> ' + text.replace(/[&<>"']/g, '');
+        msgList.prepend(li);
+        input.value = '';
+      } else {
+        errorDiv.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
